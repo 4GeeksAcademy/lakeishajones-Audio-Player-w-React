@@ -1,11 +1,340 @@
-/* 
+.app {
+  min-height: 100vh;
+  background-color: #3fccad;
+}
 
-    You can write your own styles here...
-    
-    
-    ...Or you can use the import command to include 
-    other sylesheets into your bunde as well, e.j:
-    
-    import 'relative/path/to/stylesheet.scss';
+/* Header Styles */
+.header {
+  padding: 2rem 1.5rem 1.5rem;
+}
 
-*/
+.title {
+  font-size: 2.25rem;
+  font-weight: bold;
+  color: white;
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.title-icon {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+.subtitle {
+  color: #ea27cc;
+}
+
+/* Playlist Styles */
+.playlist {
+  padding: 0 1.5rem 8rem;
+}
+
+.playlist-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: white;
+  margin-bottom: 1.5rem;
+}
+
+.song-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.song-item {
+  padding: 1rem;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.song-item:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.song-item-active {
+  background: rgba(255, 255, 255, 0.2);
+  border: 2px solid #a855f7;
+}
+
+.song-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.song-info {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.song-icon {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 0.5rem;
+  background: linear-gradient(135deg, #a855f7, #ec4899);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.song-icon-playing {
+  animation: pulse 2s infinite;
+}
+
+.song-icon .icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  color: white;
+}
+
+.song-name {
+  color: white;
+  font-weight: 500;
+  margin: 0;
+}
+
+.song-artist {
+  color: #24079a;
+  font-size: 0.875rem;
+  margin: 0;
+}
+
+/* Playing Indicator */
+.playing-indicator {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.bar {
+  width: 0.25rem;
+  background: #10b981;
+  animation: pulse 1.5s infinite;
+}
+
+.bar-1 {
+  height: 1.5rem;
+}
+
+.bar-2 {
+  height: 1rem;
+  animation-delay: 0.1s;
+}
+
+.bar-3 {
+  height: 2rem;
+  animation-delay: 0.2s;
+}
+
+/* Player Bar Styles */
+.player-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(0, 0, 0, 0.9);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.player-bar-content {
+  padding: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Timeline Styles */
+.timeline {
+  padding: 1rem 1.5rem 0;
+}
+
+.timeline-content {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.875rem;
+  color: white;
+}
+
+.time-display {
+  min-width: 2.5rem;
+}
+
+.progress-bar {
+  flex: 1;
+  height: 0.25rem;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 9999px;
+  cursor: pointer;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #55f7a9, #ec4899);
+  border-radius: 9999px;
+  transition: width 0.1s ease;
+  position: relative;
+}
+
+/* Current Song Info */
+.current-song {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex: 1;
+}
+
+.current-song-icon {
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 0.5rem;
+  background: linear-gradient(135deg, #a855f7, #ec4899);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.current-song-icon .icon {
+  width: 1.75rem;
+  height: 1.75rem;
+  color: white;
+}
+
+.current-song-name {
+  color: white;
+  font-weight: 500;
+  margin: 0;
+}
+
+.current-song-artist {
+  color: #9ca3af;
+  font-size: 0.875rem;
+  margin: 0;
+}
+
+/* Player Controls */
+.player-controls {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.control-btn {
+  padding: 0.75rem;
+  color: white;
+  background: transparent;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.control-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.control-icon {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.play-btn {
+  padding: 1rem;
+  background: white;
+  color: black;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.play-btn:hover {
+  transform: scale(1.05);
+}
+
+.play-icon {
+  margin-left: 0.125rem;
+}
+
+/* Volume Controls */
+.volume-btn {
+  padding: 0.5rem;
+  color: white;
+  background: transparent;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.volume-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.volume-icon {
+  width: 1rem;
+  height: 1rem;
+}
+
+.volume-display {
+  color: white;
+  font-size: 0.875rem;
+  margin-left: 0.5rem;
+  min-width: 3rem;
+}
+
+/* Loading Screen */
+.loading-screen {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #581c87 0%, #1e3a8a 50%, #312e81 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.loading-text {
+  color: white;
+  font-size: 1.25rem;
+}
+
+/* Animations */
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .player-bar-content {
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1rem;
+  }
+  
+  .current-song {
+    justify-content: center;
+  }
+  
+  .player-controls {
+    justify-content: center;
+  }
+  
+  .timeline-content {
+    font-size: 0.75rem;
+  }
+  
+  .title {
+    font-size: 1.875rem;
+  }
+}
